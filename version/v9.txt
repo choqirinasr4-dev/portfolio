@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasr Choqiri | Élève Ingénieur Génie Digital & IA en Santé</title>
+<meta name="description" content="Nasr Choqiri, élève ingénieur Génie Digital & IA en Santé à Suptech Santé (UIB). Projets, certifications et stage.">
+<meta property="og:title" content="Nasr Choqiri | Portfolio">
+<meta property="og:description" content="Élève ingénieur Génie Digital & IA en Santé — projets, stage, certifications.">
+<meta property="og:image" content="image/PHOTOPROFIL.jpg">
+<script>
+function tryLocalPhoto(img) { const a=(img.dataset.fileOptions||'').split('|').filter(Boolean); if(!a.length)return false; img.dataset.fileOptions=a.slice(1).join('|'); img.src=a[0]; return true; }
+function nextProjectPhoto(img) {
+  const options = (img.dataset.photoOptions || '').split('|').filter(Boolean);
+  if(options.length) { img.dataset.photoOptions = options.slice(1).join('|'); img.src = options[0]; }
+  else { img.hidden = true; img.style.display = 'none'; img.nextElementSibling.hidden = false; }
+}
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { colors: {
+      health: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 900: '#134e4a' },
+      tech: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' },
+      /* couleurs de thème : changent via variables CSS, plus aucun !important */
+      page: 'rgb(var(--page) / <alpha-value>)', surface: 'rgb(var(--surface) / <alpha-value>)',
+      line: 'rgb(var(--line) / <alpha-value>)', ink: 'rgb(var(--ink) / <alpha-value>)',
+      soft: 'rgb(var(--soft) / <alpha-value>)', muted: 'rgb(var(--muted) / <alpha-value>)',
+      accent: 'rgb(var(--accent) / <alpha-value>)'
+    } } }
+  }
+</script>
+<style>
+  :root { --page:241 245 249; --surface:255 255 255; --line:203 213 225; --ink:15 23 42; --soft:51 65 85; --muted:71 85 105; --accent:13 148 136; }
+  .dark { --page:10 13 18; --surface:15 23 42; --line:35 48 68; --ink:241 245 249; --soft:203 213 225; --muted:148 163 184; --accent:45 212 191; }
+  body { font-family:'Plus Jakarta Sans',sans-serif; background:rgb(var(--page)); color:rgb(var(--ink)); font-size:16px; transition:background-color .3s,color .3s; }
+  .glass-card { background:rgb(var(--surface)/.7); backdrop-filter:blur(12px); border:1px solid rgb(var(--line)); transition:border-color .3s,background-color .3s; }
+  .lbtn { padding:.25rem .75rem; border-radius:.5rem; font-size:.8rem; font-weight:700; color:rgb(var(--soft)); }
+  .lbtn.active { background:#14b8a6; color:#020617; }
+  .brand { font-family:'Pinyon Script',cursive; font-size:2.1rem; line-height:1; color:rgb(var(--ink)); white-space:nowrap; }
+  .avail-dot { width:9px; height:9px; border-radius:99px; background:#4ade80; box-shadow:0 0 10px #4ade80; flex:none; animation:pulse-dot 2s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:.45; } }
+  .avail-txt { font-size:.72rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; line-height:1.55; color:rgb(var(--soft)); }
+  @media (prefers-reduced-motion:reduce) { .avail-dot { animation:none; } }
+  :focus-visible { outline:2px solid #14b8a6; outline-offset:2px; }
+
+  /* apparition progressive */
+  .js .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
+  .grid > .reveal:nth-child(2) { transition-delay:.1s; } .grid > .reveal:nth-child(3) { transition-delay:.2s; }
+  @media (prefers-reduced-motion:reduce) { .js .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+
+  /* onglets */
+  .tab-btn { padding:.6rem 1.3rem; border-radius:.75rem; font-size:.9rem; font-weight:700; color:rgb(var(--muted)); display:flex; align-items:center; gap:.5rem; transition:all .25s; }
+  .tab-btn:hover { color:rgb(var(--ink)); }
+  .tab-btn.active { background:rgb(var(--page)); color:rgb(var(--accent)); box-shadow:0 0 0 1px rgb(var(--accent)/.35); }
+  .tab-panel { display:none; } .tab-panel.active { display:block; animation:fadeUp .45s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .tech-tile { transition:transform .25s,border-color .25s; } .tech-tile:hover { transform:translateY(-4px); border-color:rgb(var(--accent)/.5); }
+  .certif-img { aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden; background:rgb(var(--line)/.4); }
+  .certif-img img { width:100%; height:100%; object-fit:cover; }
+
+  /* badge (reste sombre dans les deux thèmes) */
+  #lanyard-zone { position:relative; width:100%; max-width:360px; height:600px; margin:0 auto; user-select:none; touch-action:none; }
+  #lanyard-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #id-card { position:absolute; left:0; top:0; width:220px; height:320px; transform-origin:110px 0; cursor:grab; touch-action:none; will-change:transform; }
+  #id-card.dragging { cursor:grabbing; }
+  .id-clip { position:absolute; top:-14px; left:50%; transform:translateX(-50%); width:34px; height:22px; border-radius:6px; background:linear-gradient(180deg,#e2e8f0,#64748b); box-shadow:0 2px 6px rgba(0,0,0,.5); z-index:3; }
+  .id-body { position:absolute; inset:0; border-radius:18px; overflow:hidden; background:linear-gradient(160deg,#1e293b,#0f172a 60%,#0b1220); border:1px solid rgba(45,212,191,.35); box-shadow:0 25px 50px -12px rgba(0,0,0,.8),0 0 40px rgba(20,184,166,.12); }
+  .id-slot { position:absolute; top:14px; left:50%; transform:translateX(-50%); width:46px; height:7px; border-radius:99px; background:#020617; box-shadow:inset 0 1px 3px rgba(0,0,0,.9); z-index:2; }
+  .id-photo { position:absolute; top:30px; left:16px; right:16px; height:170px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#0f172a; }
+  .id-photo img { width:100%; height:100%; object-fit:cover; object-position:top; pointer-events:none; -webkit-user-drag:none; }
+  .barcode { height:22px; background:repeating-linear-gradient(90deg,#e2e8f0 0 2px,transparent 2px 4px,#e2e8f0 4px 5px,transparent 5px 8px,#e2e8f0 8px 11px,transparent 11px 13px); opacity:.85; border-radius:2px; }
+
+  /* V4 : identité, bento et compétences */
+  .hero-name { font-size:clamp(3rem,6.2vw,6rem); letter-spacing:-.065em; }
+  .social-link { display:inline-flex; align-items:center; gap:.65rem; padding:.65rem 1rem; border:1px solid rgb(var(--line)); border-radius:12px; font-weight:700; font-size:.88rem; background:rgb(var(--surface)/.65); transition:transform .25s,border-color .25s; }
+  .social-link:hover { transform:translateY(-3px); border-color:rgb(var(--accent)); }
+  .project-bento { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.4rem; }
+  .project-bento > div { grid-column:span 2; min-width:0; transition:border-color .25s,transform .25s; }
+  .project-bento > div:hover { border-color:rgb(var(--accent)/.65); transform:translateY(-3px); }
+  .project-bento > div:nth-child(1), .project-bento > div:nth-child(2) { grid-column:span 3; }
+  .project-bento .project-photo { height:auto; min-height:0; flex:none; padding:0; background:rgb(var(--surface)); }
+  .project-bento .project-photo img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; transform:none !important; }
+  .project-bento .project-gallery { height:auto; align-items:center; }
+  .project-bento .project-gallery img { width:100%; height:auto; object-fit:contain; transform:none !important; }
+  .project-bento > div:nth-child(3) { grid-column:span 4; min-height:250px; background:linear-gradient(135deg,rgb(var(--surface)),rgb(var(--accent)/.09)); }
+  .project-bento > div:nth-child(5),.project-bento > div:nth-child(6) { grid-column:span 3; }
+  .skill-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  .skill-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(105px,1fr)); gap:.7rem; }
+  .skill-tiles .tech-tile { padding:1rem .5rem; background:rgb(var(--page)/.7); }
+  section[id] { scroll-margin-top:90px; }
+  /* Interrupteur inspiré de la vidéo : capsule sombre, soleil ambre et lune bleue */
+  .day-night-toggle { position:relative; flex:none; width:76px; height:40px; border-radius:999px; padding:0; border:2px solid #283343; background:linear-gradient(110deg,#32230f 0%,#10141e 43%,#102945 100%); box-shadow:inset 0 2px 6px #000,inset 0 -1px 3px #47678e,0 3px 8px #0005; cursor:pointer; isolation:isolate; }
+  .toggle-orb { position:absolute; top:3px; left:3px; width:30px; height:30px; border-radius:50%; background:radial-gradient(circle,#a56b10 0%,#49320f 58%,#16191e 100%); box-shadow:0 0 9px #fbbf2466,inset 0 0 0 1px #fbbf2444; transition:transform .55s cubic-bezier(.3,.8,.2,1),background .55s,box-shadow .55s; }
+  .toggle-sun,.toggle-moon { position:absolute; top:0; bottom:0; width:32px; display:grid; place-items:center; z-index:1; transition:transform .5s,opacity .5s,filter .5s; font-size:16px; }
+  .toggle-sun { left:2px; color:#ffda66; filter:drop-shadow(0 0 5px #fbbf24); }
+  .toggle-moon { right:2px; color:#c8e6ff; filter:drop-shadow(0 0 5px #60a5fa); transform:scale(.72); opacity:.65; }
+  .dark .toggle-orb { transform:translateX(36px); background:radial-gradient(circle,#225b9c,#15365f 58%,#101827); box-shadow:0 0 10px #60a5fa88,inset 0 0 0 1px #60a5fa55; }
+  .dark .toggle-sun { transform:scale(.72); opacity:.65; }
+  .dark .toggle-moon { transform:scale(1.14) rotate(-12deg); opacity:1; }
+  @media(max-width:1100px) { nav > div:first-child { gap:.5rem; } nav .brand { font-size:1.65rem; } }
+  @media(max-width:767px) { .project-bento { grid-template-columns:1fr; } .project-bento > div:nth-child(n) { grid-column:1; } .skill-groups { grid-template-columns:1fr; } nav > div:first-child { padding-left:12px; padding-right:12px; } nav .brand { font-size:1.35rem; } nav .lbtn { padding:.2rem .35rem; } nav > div:first-child > div:last-child { gap:.35rem; } .day-night-toggle { width:68px; } .dark .toggle-orb { transform:translateX(28px); } }
+  @media(max-width:360px) { nav .avail-dot { display:none; } nav .brand { font-size:1.15rem; } }
+  @media(prefers-reduced-motion:reduce) { .day-night-toggle *, .social-link, .project-bento > div { transition:none!important; } }
+
+
+  .event-detail { background:rgb(var(--page)/.5); border:1px solid rgb(var(--line)); padding:14px; border-radius:12px; }
+  .event-gallery { display:grid; gap:10px; margin-top:16px; }
+  .event-photo { margin:0; border:1px solid rgb(var(--line)); border-radius:12px; overflow:hidden; background:rgb(var(--page)); }
+  .event-photo img { display:block; width:100%; height:auto; object-fit:contain; cursor:zoom-in; }
+  #event-lightbox { border:1px solid rgb(var(--line)); border-radius:16px; padding:16px; background:rgb(var(--surface)); color:rgb(var(--ink)); max-width:94vw; max-height:94vh; margin:auto; }
+  #event-lightbox::backdrop { background:rgba(0,0,0,.85); }
+  #event-lightbox img { display:block; max-width:85vw; max-height:78vh; width:auto; height:auto; object-fit:contain; margin:auto; }
+  #event-lightbox button { display:block; margin:0 0 10px auto; font-size:26px; line-height:1; padding:6px 12px; }
+</style>
+</head>
+<body class="antialiased selection:bg-health-500 selection:text-white">
+
+<!-- NAVIGATION -->
+<nav class="fixed top-0 w-full z-50 bg-page/80 backdrop-blur-md border-b border-line">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-4 sm:gap-6">
+      <a href="#" class="brand" aria-label="Nasr Choqiri">Nasr Choqiri.</a>
+      <span class="flex items-center gap-3" title="Disponible pour stages & collaborations">
+        <span class="avail-dot"></span>
+        <span data-i18n="avail" class="avail-txt hidden xl:inline">Disponible pour<br>Stages & Collaborations</span>
+      </span>
+    </div>
+    <div class="hidden xl:flex space-x-5 text-sm font-semibold text-soft">
+      <a href="#about" data-i18n="nAbout" class="hover:text-accent transition">À propos</a>
+      <a href="#skills" data-i18n="nPortfolio" class="hover:text-accent transition">Portfolio</a>
+      <a href="#internship" data-i18n="nInternship" class="hover:text-accent transition">Stage</a>
+      <a href="#experience" data-i18n="nExp" class="hover:text-accent transition">Expériences</a>
+      <a href="#sports" data-i18n="nSports" class="hover:text-accent transition">Sport & Performance</a>
+      <a href="#contact" data-i18n="nContact" class="hover:text-accent transition">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex bg-surface p-1 rounded-lg border border-line">
+        <button id="lang-fr" class="lbtn active" onclick="setLang('fr')" aria-label="Français">FR</button>
+        <button id="lang-en" class="lbtn" onclick="setLang('en')" aria-label="English">EN</button>
+      </div>
+      <button id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Mode sombre" onclick="toggleTheme()" class="day-night-toggle"><span class="toggle-orb" aria-hidden="true"></span><span class="toggle-sun" aria-hidden="true"><i class="fa-solid fa-sun"></i></span><span class="toggle-moon" aria-hidden="true"><i class="fa-solid fa-moon"></i></span></button>
+      <button id="menu-btn" aria-label="Menu" class="xl:hidden p-2 w-10 rounded-lg bg-surface text-ink border border-line"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden xl:hidden border-t border-line bg-page/95 px-6 py-3 text-base font-semibold text-soft space-y-3">
+    <p class="flex items-center gap-3 xl:hidden"><span class="avail-dot"></span><span data-i18n="avail" class="avail-txt">Disponible pour<br>Stages & Collaborations</span></p>
+    <a href="#about" data-i18n="nAbout" class="block">À propos</a>
+    <a href="#skills" data-i18n="nPortfolio" class="block">Portfolio</a>
+    <a href="#internship" data-i18n="nInternship" class="block">Stage</a>
+    <a href="#experience" data-i18n="nExp" class="block">Expériences</a>
+    <a href="#sports" data-i18n="nSports" class="block">Sport & Performance</a>
+    <a href="#contact" data-i18n="nContact" class="block">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-24 pb-10 px-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 overflow-x-clip">
+  <div class="flex-1 space-y-6 text-center md:text-left">
+    <div data-i18n="badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-health-500/10 border border-health-500/30 rounded-full text-accent text-sm font-bold">SUPTECH SANTÉ — Ingénierie & Innovation</div>
+    <p data-i18n="hello" class="text-sm font-bold uppercase tracking-[.25em] text-accent">Bonjour, je suis</p>
+    <h1 class="hero-name font-black tracking-tight leading-none">Nasr Choqiri<span class="text-accent">.</span></h1>
+    <h2 class="text-3xl md:text-5xl font-black tracking-tight leading-tight">
+      <span data-i18n="h1a">Génie Digital &</span><br>
+      <span data-i18n="h1b" class="text-transparent bg-clip-text bg-gradient-to-r from-health-400 via-tech-500 to-indigo-400">IA en Santé</span>
+    </h2>
+    <p data-i18n="heroDesc" class="text-soft text-base md:text-lg max-w-2xl leading-relaxed">Élève ingénieur en Génie Digital & Intelligence Artificielle en Santé à SUPTECH SANTÉ (UIB), certifié IBM Applied AI Developer. Mon parcours associe développement logiciel, analyse de données, intelligence artificielle et systèmes d'information en santé. Je souhaite contribuer à la transformation numérique du secteur médical et à l'amélioration de la qualité des soins.</p>
+    <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
+      <a href="#skills" onclick="openTab('projects')" class="px-7 py-3.5 bg-gradient-to-r from-health-500 to-tech-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-health-500/25 hover:scale-105 transition transform" data-i18n="btnExplore">Découvrir mon Portfolio</a>
+      <a href="fichier/CV-NasrChoqiri.pdf" target="_blank" rel="noopener" class="px-7 py-3.5 bg-surface hover:border-health-500 text-ink border border-line font-bold rounded-xl transition"><i class="fa-solid fa-download me-2"></i><span data-i18n="btnCv">Télécharger mon CV</span></a>
+    </div>
+    <div class="flex flex-wrap gap-3 justify-center md:justify-start hero-links">
+      <a href="https://www.linkedin.com/in/nasr-choqiri-92a417278/" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fa-brands fa-linkedin"></i> LinkedIn <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+      <a href="#contact" class="social-link"><i class="fa-regular fa-envelope"></i> <span data-i18n="directContact">Me contacter</span></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-line">
+      <button onclick="openTab('certs', true)" class="text-left glass-card p-3 rounded-xl hover:border-health-500/50">
+        <span data-i18n="s1" class="block text-xl font-extrabold text-accent">6 Certifications</span><span data-i18n="s1d" class="text-sm text-muted">IBM, LVMH, Coursera & Tech</span>
+      </button>
+      <button onclick="document.getElementById('internship').scrollIntoView({behavior:'smooth'})" class="text-left glass-card p-3 rounded-xl hover:border-tech-500/50">
+        <span data-i18n="s2" class="block text-xl font-extrabold text-tech-500">Expérience de stage</span><span data-i18n="s2d" class="text-sm text-muted">Celebrity Voyages (Digital SI)</span>
+      </button>
+      <button onclick="openTab('projects', true)" class="text-left glass-card p-3 rounded-xl hover:border-indigo-400/50">
+        <span data-i18n="s3" class="block text-xl font-extrabold text-indigo-500 dark:text-indigo-400">6 Projets</span><span data-i18n="s3d" class="text-sm text-muted">Data, IoT & IA Santé</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BADGE SUSPENDU -->
+  <div class="flex-1 w-full">
+    <div id="lanyard-zone">
+      <canvas id="lanyard-canvas"></canvas>
+      <div id="id-card">
+        <div class="id-clip"></div>
+        <div class="id-body">
+          <div class="id-slot"></div>
+          <div class="id-photo"><img data-file-options="image/PHOTOPROFIL.png|image/PHOTOPROFIL.jpeg|image/PHOTOPROFIL.jfif|image/PHOTOPROFIL.webp|image/PHOTOPROFIL.PNG|image/PHOTOPROFIL.JPG|image/PHOTOPROFIL.JPEG|image/PHOTOPROFIL.JFIF|image/PHOTOPROFIL.WEBP" onerror="tryLocalPhoto(this)" src="image/PHOTOPROFIL.jpg" alt="Photo de Nasr Choqiri" width="400" height="500" draggable="false"></div>
+          <div class="absolute left-4 right-4" style="top:208px">
+            <div class="flex items-center justify-between text-[10px] font-bold tracking-widest text-health-400"><span>SUPTECH SANTÉ</span><span class="text-slate-400">ID · 2026</span></div>
+            <div class="text-white font-black text-lg leading-tight mt-1">Nasr Choqiri</div>
+            <div class="text-slate-400 text-xs leading-snug mt-0.5">Élève Ingénieur<br>Génie Digital & IA en Santé</div>
+          </div>
+          <div class="absolute left-4 right-4 bottom-3 barcode"></div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-muted -mt-2"><i class="fa-regular fa-hand-pointer me-1"></i><span data-i18n="hint">Attrape le badge et lance-le</span></p>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="py-20 bg-surface/60 border-y border-line">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 data-i18n="aTag" class="text-sm font-bold text-accent uppercase tracking-widest">Profil & Vision</h2>
+      <p data-i18n="aTitle" class="text-3xl font-black mt-2">Génie Digital, IA & Rigueur Scientifique</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card p-8 rounded-2xl reveal"><div class="w-12 h-12 bg-health-500/10 text-accent rounded-xl flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-notes-medical"></i></div>
+        <h3 data-i18n="a1t" class="text-xl font-bold mb-3">Santé & IA</h3><p data-i18n="a1p" class="text-soft text-sm leading-relaxed">Développement de compétences en systèmes d'information hospitaliers (SIH), intelligence artificielle appliquée à la médecine, Data Mining, imagerie médicale et intégrité des données.</p></div>
+      <div class="glass-card p-8 rounded-2xl reveal"><div class="w-12 h-12 bg-tech-500/10 text-tech-500 rounded-xl flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-code-compare"></i></div>
+        <h3 data-i18n="a2t" class="text-xl font-bold mb-3">Développement & Digital</h3><p data-i18n="a2p" class="text-soft text-sm leading-relaxed">Conception d'architectures 3-tiers, algorithmes en Python, bases de données SQL et systèmes embarqués IoT (NFC/Arduino).</p></div>
+      <div class="glass-card p-8 rounded-2xl reveal"><div class="w-12 h-12 bg-indigo-500/10 text-indigo-500 rounded-xl flex items-center justify-center text-xl mb-6"><i class="fa-solid fa-list-check"></i></div>
+        <h3 data-i18n="a3t" class="text-xl font-bold mb-3">Gestion de Projet</h3><p data-i18n="a3p" class="text-soft text-sm leading-relaxed">Pilotage complet de projets de la conception à la réalisation, coordination logistique d'événements et stratégie d'amélioration continue.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section id="education" class="py-20 bg-surface/60 border-y border-line">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 data-i18n="eduTag" class="text-sm font-bold text-accent uppercase tracking-widest">Formation</h2>
+      <p data-i18n="eduTitle" class="text-3xl font-black mt-2">Parcours académique</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span data-i18n="edu1d" class="text-sm font-bold text-accent">2026 — En cours</span><i class="fa-solid fa-graduation-cap text-health-500 text-xl"></i></div><h3 data-i18n="edu1t" class="text-lg font-bold mb-1">Cycle ingénieur — Génie Digital & IA en Santé</h3><p class="text-sm text-muted mb-3">SUPTECH SANTÉ (UIB)</p><p data-i18n="edu1p" class="text-sm text-soft">Développement logiciel, intelligence artificielle, analyse de données, systèmes d’information et imagerie médicale.</p></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-tech-500">2024 — 2026</span><i class="fa-solid fa-book text-tech-500 text-xl"></i></div><h3 data-i18n="edu2t" class="text-lg font-bold mb-1">Classes préparatoires intégrées</h3><p class="text-sm text-muted mb-3">SUPTECH SANTÉ</p><p data-i18n="edu2p" class="text-sm text-soft">Fondamentaux scientifiques et techniques, mathématiques, informatique et sciences de l’ingénieur.</p></div>
+    </div>
+  </div>
+</section>
+<!-- PORTFOLIO -->
+<section id="skills" class="py-20 max-w-7xl mx-auto px-6">
+  <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+    <h2 data-i18n="pTag" class="text-sm font-bold text-accent uppercase tracking-widest">Portfolio</h2>
+    <p data-i18n="showcase" class="text-3xl font-black mt-2">Mes réalisations</p>
+    <p data-i18n="pSub" class="text-muted text-base mt-2">Mes projets, mes certifications et les outils utilisés dans mon parcours.</p>
+  </div>
+  <div class="flex justify-center mb-12 reveal">
+    <div class="inline-flex flex-wrap justify-center gap-1 bg-surface border border-line p-1.5 rounded-2xl">
+      <button class="tab-btn active" data-tab="projects" onclick="openTab('projects')"><i class="fa-solid fa-diagram-project"></i><span data-i18n="tabP">Projets</span></button>
+      <button class="tab-btn" data-tab="certs" onclick="openTab('certs')"><i class="fa-solid fa-certificate"></i><span data-i18n="tabC">Certifications</span></button>
+      <button class="tab-btn" data-tab="tech" onclick="openTab('tech')"><i class="fa-solid fa-laptop-code"></i><span data-i18n="tabT">Logiciels & Outils</span></button>
+    </div>
+  </div>
+
+  <!-- Projets -->
+  <div id="tab-projects" class="tab-panel active">
+    <div class="project-bento">
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+        <div class="project-gallery relative grid grid-cols-2 gap-1 bg-surface p-2">
+          <img data-file-options="image/supcard.png|image/supcard.jpg|image/supcard.jpeg|image/supcard.webp|image/supcard.PNG|image/supcard.JPG|image/supcard.JPEG|image/supcard.JFIF|image/supcard.WEBP" onerror="tryLocalPhoto(this)" src="image/supcard.jfif" alt="Prototype SUPCARD : carte NFC et module RFID" width="400" height="300" loading="lazy" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-500">
+          <img data-file-options="image/SUPCARD3.png|image/SUPCARD3.jpg|image/SUPCARD3.jfif|image/SUPCARD3.webp|image/SUPCARD3.PNG|image/SUPCARD3.JPG|image/SUPCARD3.JPEG|image/SUPCARD3.JFIF|image/SUPCARD3.WEBP" onerror="tryLocalPhoto(this)" src="image/SUPCARD3.jpeg" alt="Montage Arduino du projet SUPCARD" width="400" height="300" loading="lazy" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-500">
+          <span class="absolute top-4 right-4 bg-tech-600/90 text-white text-xs px-3 py-1 rounded-full font-bold shadow-lg">SUPCARD (FabLab)</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><h3 data-i18n="p1t" class="text-xl font-bold mb-2">SUPCARD — Carte NFC Campus Intelligent</h3>
+          <p data-i18n="p1p" class="text-soft text-sm leading-relaxed mb-4">Système complet de paiement et de conversion monétaire en points numériques pour le campus (Buvette, Pressing, Salle de sport). Conception matérielle, modélisation SADT/FAST, module RFID RC522 et microcontrôleur Arduino.</p></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">Arduino</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">NFC / RFID RC522</span><span data-i18n="p1k" class="px-2.5 py-1 bg-line/50 rounded-lg">Cryptage</span></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col group">
+        <div class="project-photo relative overflow-hidden flex items-center justify-center"><img src="image/bill 11.png" data-photo-options="image/bill 11.jpg|image/bill 11.jpeg|image/bill 11.jfif|image/bill 11.webp|image/BILL 11.png|image/BILL 11.jpg|image/BILL 11.jpeg|image/BILL 11.jfif|image/BILL 11.webp" onerror="nextProjectPhoto(this)" alt="BILL — Système Intelligent de Billetterie" loading="lazy" class="w-full h-auto object-contain"><span hidden class="text-sm text-muted text-center p-4">BILL — Système Intelligent de Billetterie</span></div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><h3 data-i18n="p2t" class="text-xl font-bold mb-2">BILL — Système Intelligent de Billetterie</h3>
+          <p data-i18n="p2p" class="text-soft text-sm leading-relaxed mb-4">Solution d'aide à la gestion des demandes de billetterie chez Celebrity Voyages. Centralisation des données, suivi des statuts, moteur de priorisation et tableau de bord décisionnel.</p></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">Python / Web</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">SQL Database</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">Dashboard</span></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="project-photo relative overflow-hidden flex items-center justify-center"><img src="image/Diabete.png" data-photo-options="image/Diabete.jpg|image/Diabete.jpeg|image/Diabete.jfif|image/Diabete.webp|image/DIABETE.png|image/DIABETE.jpg|image/DIABETE.jpeg|image/DIABETE.jfif|image/DIABETE.webp|image/diabete.png|image/diabete.jpg|image/diabete.jpeg|image/diabete.jfif|image/diabete.webp" onerror="nextProjectPhoto(this)" alt="Analyse de données médicales — Détection du diabète" loading="lazy" class="w-full h-auto object-contain"><span hidden class="text-sm text-muted text-center p-4">Analyse de données médicales — Détection du diabète</span></div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><span data-i18n="p3tag" class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-4 inline-block">Analyse Médicale — SUPTECH SANTÉ</span>
+          <h3 data-i18n="p3t" class="text-xl font-bold mb-2">Analyse de données médicales — Détection du diabète</h3>
+          <ul class="text-soft text-sm leading-relaxed mb-4 space-y-1.5 list-disc ps-4">
+            <li data-i18n="p3a">Développement d’un programme Python exploitant des données médicales et d’un modèle de machine learning.</li>
+            <li data-i18n="p3b">Comparaison de deux approches : classification par règles et seuils, et apprentissage automatique.</li>
+            <li data-i18n="p3c">Calcul automatisé de l’IMC et exploitation de données Excel dans un cadre académique, sans vocation diagnostique clinique.</li>
+          </ul></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">Python (PyCharm)</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">Excel DB</span><span data-i18n="p3k" class="px-2.5 py-1 bg-line/50 rounded-lg">Classification</span></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="project-photo relative overflow-hidden flex items-center justify-center"><img src="image/hospitalier.jfif" data-photo-options="image/hospitalier.jpg|image/hospitalier.jpeg|image/hospitalier.png|image/hospitalier.webp|image/HOSPITALIER.jfif|image/HOSPITALIER.jpg|image/HOSPITALIER.jpeg|image/HOSPITALIER.png|image/HOSPITALIER.webp" onerror="nextProjectPhoto(this)" alt="Gestion d’une clinique" loading="lazy" class="w-full h-auto object-contain"><span hidden class="text-sm text-muted text-center p-4">Gestion d’une clinique</span></div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><span data-i18n="p4tag" class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-4 inline-block">Projet académique</span>
+          <h3 data-i18n="p4t" class="text-xl font-bold mb-2">Gestion d’une clinique</h3>
+          <p data-i18n="p4p" class="text-soft text-sm leading-relaxed mb-4">Conception d’une base de données pour la gestion des activités d’une clinique : modélisation, contraintes et requêtes SQL.</p></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">Oracle</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">SQL</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">Modélisation</span></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="project-photo relative overflow-hidden flex items-center justify-center"><img src="image/segmentation.png" data-photo-options="image/segmentation.jpg|image/segmentation.jpeg|image/segmentation.jfif|image/segmentation.webp|image/Segmentation.png|image/Segmentation.jpg|image/Segmentation.jpeg|image/Segmentation.jfif|image/Segmentation.webp|image/SEGMENTATION.png|image/SEGMENTATION.jpg|image/SEGMENTATION.jpeg|image/SEGMENTATION.jfif|image/SEGMENTATION.webp" onerror="nextProjectPhoto(this)" alt="Segmentation et volumétrie d’une tumeur cérébrale" loading="lazy" class="w-full h-auto object-contain"><span hidden class="text-sm text-muted text-center p-4">Segmentation et volumétrie d’une tumeur cérébrale</span></div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><span data-i18n="p6tag" class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-4 inline-block">Projet en cours</span>
+          <h3 data-i18n="p6t" class="text-xl font-bold mb-2">Segmentation et volumétrie d’une tumeur cérébrale</h3>
+          <p data-i18n="p6p" class="text-soft text-sm leading-relaxed mb-4">Projet de segmentation semi-automatique sur IRM par croissance de région, fermeture morphologique, calcul du volume et rendu 3D. Étude de la sensibilité au seuil.</p></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">MeVisLab</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">IRM / MRI</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">3D</span></div>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div><span data-i18n="p7tag" class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-4 inline-block">Projet en cours</span>
+          <h3 data-i18n="p7t" class="text-xl font-bold mb-2">Système expert avec interface web</h3>
+          <p data-i18n="p7p" class="text-soft text-sm leading-relaxed mb-4">Conception d’un système expert associant une base de connaissances, un moteur d’inférence, une interface web et une base de données.</p></div>
+          <div class="flex flex-wrap gap-2 text-xs text-soft"><span class="px-2.5 py-1 bg-line/50 rounded-lg">Système expert / Expert system</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">HTML</span><span class="px-2.5 py-1 bg-line/50 rounded-lg">SQL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <div id="tab-certs" class="tab-panel">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><i class="fa-solid fa-brain text-6xl text-accent/70" aria-hidden="true"></i></div>
+        <div class="p-5"><span class="text-xs font-bold uppercase tracking-widest text-accent">IBM</span><h3 class="text-lg font-bold mt-1">IBM Applied AI Developer Professional Certificate</h3><p data-i18n="c4p" class="text-sm text-muted mt-1">Développement d’applications intégrant l’intelligence artificielle.</p></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><i class="fa-solid fa-award text-6xl text-accent/70" aria-hidden="true"></i></div>
+        <div class="p-5"><span class="text-xs font-bold uppercase tracking-widest text-accent">LVMH</span><h3 class="text-lg font-bold mt-1">INSIDE LVMH Certificate — 2026</h3><p data-i18n="c5p" class="text-sm text-muted mt-1">Découverte de l’écosystème du luxe et de ses métiers.</p></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><i class="fa-solid fa-code text-6xl text-accent/70" aria-hidden="true"></i></div>
+        <div class="p-5"><span class="text-xs font-bold uppercase tracking-widest text-accent">Coursera</span><h3 class="text-lg font-bold mt-1">HTML for Beginners</h3><p data-i18n="c6p" class="text-sm text-muted mt-1">Fondamentaux du développement web et de la structuration HTML.</p></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><img data-file-options="image/CERTIF-TCF.png|image/CERTIF-TCF.jpeg|image/CERTIF-TCF.jfif|image/CERTIF-TCF.webp|image/CERTIF-TCF.PNG|image/CERTIF-TCF.JPG|image/CERTIF-TCF.JPEG|image/CERTIF-TCF.JFIF|image/CERTIF-TCF.WEBP" src="image/CERTIF-TCF.jpg" alt="Attestation TCF C1" width="400" height="300" loading="lazy" onerror="if(tryLocalPhoto(this))return; this.style.display='none';this.nextElementSibling.style.display='block'"><i class="fa-solid fa-language text-6xl text-accent/70" style="display:none"></i></div>
+        <div class="p-5"><span data-i18n="c1k" class="text-xs font-bold uppercase tracking-widest text-accent">Langues</span><h3 data-i18n="c1t" class="text-lg font-bold mt-1">TCF — Niveau C1 (Avancé)</h3><p data-i18n="c1p" class="text-sm text-muted mt-1">Test de Connaissance du Français</p></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><img data-file-options="image/CERTIF-FABLAB.png|image/CERTIF-FABLAB.jpeg|image/CERTIF-FABLAB.jfif|image/CERTIF-FABLAB.webp|image/CERTIF-FABLAB.PNG|image/CERTIF-FABLAB.JPG|image/CERTIF-FABLAB.JPEG|image/CERTIF-FABLAB.JFIF|image/CERTIF-FABLAB.WEBP" src="image/CERTIF-FABLAB.jpg" alt="Certification FabLab" width="400" height="300" loading="lazy" onerror="if(tryLocalPhoto(this))return; this.style.display='none';this.nextElementSibling.style.display='block'"><i class="fa-solid fa-screwdriver-wrench text-6xl text-tech-500/70" style="display:none"></i></div>
+        <div class="p-5"><span class="text-xs font-bold uppercase tracking-widest text-tech-500">FabLab</span><h3 data-i18n="c2t" class="text-lg font-bold mt-1">Certification FabLab</h3><p data-i18n="c2p" class="text-sm text-muted mt-1">Fabrication numérique & prototypage (projet SUPCARD)</p></div>
+      </div>
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="certif-img"><img data-file-options="image/CERTIF-TECH.png|image/CERTIF-TECH.jpeg|image/CERTIF-TECH.jfif|image/CERTIF-TECH.webp|image/CERTIF-TECH.PNG|image/CERTIF-TECH.JPG|image/CERTIF-TECH.JPEG|image/CERTIF-TECH.JFIF|image/CERTIF-TECH.WEBP" src="image/CERTIF-TECH.jpg" alt="Certification technique" width="400" height="300" loading="lazy" onerror="if(tryLocalPhoto(this))return; this.style.display='none';this.nextElementSibling.style.display='block'"><i class="fa-solid fa-award text-6xl text-indigo-400/70" style="display:none"></i></div>
+        <div class="p-5"><span class="text-xs font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">Tech</span><h3 data-i18n="c3t" class="text-lg font-bold mt-1">Certification Technique</h3><p data-i18n="c3p" class="text-sm text-muted mt-1">Compétences numériques & ingénierie</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logiciels -->
+  <div id="tab-tech" class="tab-panel">
+    <div class="skill-groups">
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-brain text-accent me-2"></i><span data-i18n="groupAI">Intelligence artificielle & Data</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-brands fa-python text-4xl text-yellow-500"></i><p class="text-sm font-bold mt-3">Python</p><p class="text-xs text-muted">Data &amp; IA</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-file-excel text-4xl text-emerald-500"></i><p class="text-sm font-bold mt-3">Excel</p><p class="text-xs text-muted" data-i18n="tXl">Analyse &amp; validation</p></div></div></section>
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-code text-accent me-2"></i><span data-i18n="groupDev">Développement logiciel</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><span class="text-3xl font-black text-tech-500 leading-none inline-block">C</span><p class="text-sm font-bold mt-3" data-i18n="tC">Langage C</p><p class="text-xs text-muted" data-i18n="tProg">Programmation</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><span class="text-3xl font-black text-blue-500 leading-none inline-block">C++</span><p class="text-sm font-bold mt-3" data-i18n="tCpp">C++ &amp; POO</p><p class="text-xs text-muted" data-i18n="tProg">Programmation</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-code text-4xl text-orange-500"></i><p class="text-sm font-bold mt-3">HTML / CSS</p><p class="text-xs text-muted" data-i18n="toolWeb">Développement web</p></div></div></section>
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-database text-accent me-2"></i><span data-i18n="groupDb">Bases de données</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-database text-4xl text-sky-500"></i><p class="text-sm font-bold mt-3">SQL</p><p class="text-xs text-muted" data-i18n="tDb">Bases de données</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-database text-4xl text-red-500"></i><p class="text-sm font-bold mt-3">Oracle</p><p class="text-xs text-muted" data-i18n="tDb">Bases de données</p></div></div></section>
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-notes-medical text-accent me-2"></i><span data-i18n="groupHealth">Santé numérique & systèmes experts</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-diagram-project text-4xl text-indigo-500"></i><p class="text-sm font-bold mt-3">SWI-Prolog</p><p class="text-xs text-muted" data-i18n="toolLogic">Logique et systèmes experts</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-notes-medical text-4xl text-teal-500"></i><p class="text-sm font-bold mt-3">MeVisLab</p><p class="text-xs text-muted" data-i18n="toolImaging">Imagerie médicale</p></div></div></section>
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-microchip text-accent me-2"></i><span data-i18n="groupIoT">Ingénierie & IoT</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-microchip text-4xl text-teal-500"></i><p class="text-sm font-bold mt-3">Arduino</p><p class="text-xs text-muted" data-i18n="tIot">IoT / Embarqué</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-wifi text-4xl text-cyan-500"></i><p class="text-sm font-bold mt-3">NFC / RFID</p><p class="text-xs text-muted">RC522</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-industry text-4xl text-orange-500"></i><p class="text-sm font-bold mt-3">TIA Portal</p><p class="text-xs text-muted">Siemens</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-cube text-4xl text-red-500"></i><p class="text-sm font-bold mt-3">SolidWorks</p><p class="text-xs text-muted" data-i18n="tCad">CAO / DAO</p></div></div></section>
+<section class="skill-group glass-card rounded-2xl p-5"><h3 class="font-bold text-lg mb-4"><i class="fa-solid fa-layer-group text-accent me-2"></i><span data-i18n="groupTools">Outils & modélisation</span></h3><div class="skill-tiles"><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-laptop-code text-4xl text-green-500"></i><p class="text-sm font-bold mt-3">PyCharm</p><p class="text-xs text-muted">IDE</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-sitemap text-4xl text-indigo-500"></i><p class="text-sm font-bold mt-3">Lucidchart</p><p class="text-xs text-muted" data-i18n="tMod">Modélisation</p></div><div class="tech-tile glass-card rounded-2xl p-5 text-center"><i class="fa-solid fa-network-wired text-4xl text-soft"></i><p class="text-sm font-bold mt-3" data-i18n="tNet">Réseaux</p><p class="text-xs text-muted" data-i18n="tNetD">Systèmes &amp; Réseaux</p></div></div></section>
+</div>
+    <div class="mt-10 glass-card rounded-2xl p-6 grid md:grid-cols-3 gap-6 text-sm text-soft">
+      <div><h4 data-i18n="k1t" class="text-accent font-bold mb-2 text-base"><i class="fa-solid fa-brain me-2"></i>Data & IA Santé</h4><span data-i18n="k1p">Data Mining & Analytics · Data Integrity & Sécurité · Classification & ML médical · SIH</span></div>
+      <div><h4 data-i18n="k2t" class="text-amber-600 dark:text-amber-400 font-bold mb-2 text-base"><i class="fa-solid fa-language me-2"></i>Langues</h4><span data-i18n="k2p">Français : TCF C1 (Avancé) · Anglais : Intermédiaire · Arabe : Langue maternelle</span></div>
+      <div><h4 data-i18n="k3t" class="text-indigo-600 dark:text-indigo-400 font-bold mb-2 text-base"><i class="fa-solid fa-file-lines me-2"></i>Qualité</h4><span data-i18n="k3p">Documentation technique · Modélisation SADT / FAST · Gestion de projet</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE -->
+<section id="internship" class="py-20 bg-surface/60 border-y border-line">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 data-i18n="iTag" class="text-sm font-bold text-accent uppercase tracking-widest">Immersion Professionnelle</h2>
+      <p data-i18n="iTitle" class="text-3xl font-black mt-2">Stage en Ingénierie des Systèmes</p>
+    </div>
+    <div class="glass-card rounded-2xl p-8 max-w-4xl mx-auto reveal space-y-4">
+      <span data-i18n="iBadge" class="inline-block px-3 py-1 bg-health-500/10 text-accent border border-health-500/30 rounded-full text-sm font-bold">Août - Septembre 2026 | Celebrity Voyages SARL</span>
+      <h3 data-i18n="iH" class="text-2xl font-bold">Département Billetterie — Celebrity Voyages (Kénitra)</h3>
+      <p data-i18n="iP" class="text-soft text-base leading-relaxed">Sous la direction du DG M. Azzouzi Abderafie, analyse complète des flux d'informations du Département Billetterie. Conception d'une architecture globale 3-tiers (Base de données SQL, moteur de priorisation par règles métier et tableau de bord décisionnel de pilotage).</p>
+      <a href="fichier/Rapport%20de%20stage.pdf" target="_blank" rel="noopener" class="inline-block px-5 py-2.5 bg-health-500 text-slate-950 font-bold rounded-xl text-sm hover:bg-health-400 transition"><i class="fa-solid fa-file-pdf me-1"></i><span data-i18n="iBtn">Consulter le Rapport</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPÉRIENCES -->
+<section id="experience" class="py-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 data-i18n="eTag" class="text-sm font-bold text-tech-500 uppercase tracking-widest">Engagement & Leadership</h2>
+      <p data-i18n="eTitle" class="text-3xl font-black mt-2">Expériences & Engagements</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card p-6 rounded-2xl reveal">
+        <div class="flex justify-between items-center mb-4"><span data-i18n="apexDate" class="text-sm font-bold text-accent">2026 — En cours</span><i class="fa-solid fa-users text-health-500 text-xl"></i></div>
+        <h3 data-i18n="apexTitle" class="text-lg font-bold mb-1">Vice-responsable Ressources Humaines</h3><p class="text-sm text-muted mb-3">APEX DIGITAL Club</p><p data-i18n="apexDesc" class="text-sm text-soft">Contribution à la coordination des membres, à l’organisation du club et à l’engagement étudiant.</p>
+      </div>
+      <div class="glass-card p-6 rounded-2xl reveal">
+        <div class="flex justify-between items-center mb-4"><span data-i18n="e1d" class="text-sm font-bold text-accent">Novembre 2025</span><i class="fa-solid fa-hand-holding-medical text-health-500 text-xl"></i></div>
+        <h3 data-i18n="e1t" class="text-lg font-bold mb-1">Campagne de Don du Sang</h3><p data-i18n="e1s" class="text-sm text-muted mb-3">SUPTECH SANTÉ · Initiative étudiante</p>
+        <ul class="text-sm text-soft space-y-1.5"><li data-i18n="e1a">- Organisation et coordination logistique de bout en bout.</li><li data-i18n="e1b">- Sensibilisation et mobilisation des étudiants et du personnel médical.</li><li data-i18n="e1c">- Collaboration avec les équipes médicales pour le bon déroulement des collectes.</li></ul>
+      </div>
+      <div class="glass-card p-6 rounded-2xl reveal">
+        <div class="flex justify-between items-center mb-4"><span data-i18n="e2d" class="text-sm font-bold text-tech-500">Février 2024</span><i class="fa-solid fa-person-running text-tech-500 text-xl"></i></div>
+        <h3 data-i18n="e2t" class="text-lg font-bold mb-1">Course de Casablanca — 13ème édition</h3><p data-i18n="e2s" class="text-sm text-muted mb-3">Bénévolat · Organisation événementielle</p>
+        <ul class="text-sm text-soft space-y-1.5"><li data-i18n="e2a">- Coordination logistique de la course (10 km adultes & parcours enfants).</li><li data-i18n="e2b">- Gestion des flux de participants et garantie de la sécurité des coureurs.</li></ul>
+      </div>
+      <div class="glass-card p-6 rounded-2xl reveal">
+        <div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-indigo-500 dark:text-indigo-400">2025 - 2026</span><i class="fa-solid fa-bullhorn text-indigo-500 text-xl"></i></div>
+        <h3 data-i18n="e3t" class="text-lg font-bold mb-1">Gestion de projet & développement commercial</h3><p data-i18n="e3s" class="text-sm text-muted mb-3">Projet personnel</p>
+        <ul class="text-sm text-soft space-y-1.5"><li data-i18n="e3a">- Pilotage complet d’un projet de sa conception à sa réalisation : planification, coordination des ressources et suivi des étapes clés.</li><li data-i18n="e3b">- Définition et déploiement d’une stratégie de communication visant à accroître la visibilité et la notoriété.</li><li data-i18n="e3c">- Promotion de l’offre via les réseaux sociaux et différents canaux digitaux.</li><li data-i18n="e3d">- Analyse des retours utilisateurs et mise en place d’actions d’amélioration continue pour optimiser les performances.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFÉRENCES -->
+<section id="events" class="py-20 border-t border-line">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal"><h2 data-i18n="evTag" class="text-sm font-bold text-accent uppercase tracking-widest">Veille professionnelle</h2><p data-i18n="evTitle" class="text-3xl font-black mt-2">Conférences & Événements</p><p data-i18n="evIntro" class="text-muted text-base mt-2">Participation à des événements liés à l’innovation, aux technologies et à la santé numérique.</p></div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2025 / 2026</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">GITEX Africa</h3><p data-i18n="ev0p" class="text-sm text-soft">Technologies & innovation</p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev0place">Maroc </span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev0themes">IA, innovation numérique, écosystèmes technologiques</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev0take">Comprendre le passage des technologies émergentes aux applications concrètes.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/Gitex 1.png" data-photo-options="image/Gitex 1.jpg|image/Gitex 1.jpeg|image/Gitex 1.jfif|image/Gitex 1.webp|image/Gitex 1.PNG|image/Gitex 1.JPG|image/Gitex 1.JPEG|image/gitex 1.png|image/gitex 1.jpg|image/gitex 1.jpeg|image/gitex 1.jfif|image/gitex 1.webp|image/gitex 1.PNG|image/gitex 1.JPG|image/gitex 1.JPEG|image/GITEX 1.png|image/GITEX 1.jpg|image/GITEX 1.jpeg|image/GITEX 1.jfif|image/GITEX 1.webp|image/GITEX 1.PNG|image/GITEX 1.JPG|image/GITEX 1.JPEG" onerror="nextProjectPhoto(this)" alt="GITEX Africa — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — GITEX Africa</span></figure></div></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2026</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">GITEX Future Health Africa</h3><p data-i18n="ev1p" class="text-sm text-soft">Santé numérique</p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev1place">Maroc </span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev1themes">Santé numérique, IA médicale, innovation hospitalière</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev1take">Explorer le rôle des solutions numériques dans la qualité et la coordination des soins.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/GITEX HE.png" data-photo-options="image/GITEX HE.jpg|image/GITEX HE.jpeg|image/GITEX HE.jfif|image/GITEX HE.webp|image/GITEX HE.PNG|image/GITEX HE.JPG|image/GITEX HE.JPEG|image/gitex he.png|image/gitex he.jpg|image/gitex he.jpeg|image/gitex he.jfif|image/gitex he.webp|image/gitex he.PNG|image/gitex he.JPG|image/gitex he.JPEG|image/Gitex He.png|image/Gitex He.jpg|image/Gitex He.jpeg|image/Gitex He.jfif|image/Gitex He.webp|image/Gitex He.PNG|image/Gitex He.JPG|image/Gitex He.JPEG" onerror="nextProjectPhoto(this)" alt="GITEX Future Health Africa — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — GITEX Future Health Africa</span></figure></div></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2026 · 25e édition</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">Morocco Medical Expo</h3><p data-i18n="ev2p" class="text-sm text-soft">Technologies médicales</p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev2place">Maroc </span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev2themes">Équipements médicaux, technologies de diagnostic, innovation</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev2take">Relier les besoins des professionnels de santé aux solutions techniques disponibles.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/morroco medical.png" data-photo-options="image/morroco medical.jpg|image/morroco medical.jpeg|image/morroco medical.jfif|image/morroco medical.webp|image/morroco medical.PNG|image/morroco medical.JPG|image/morroco medical.JPEG|image/MORROCO MEDICAL.png|image/MORROCO MEDICAL.jpg|image/MORROCO MEDICAL.jpeg|image/MORROCO MEDICAL.jfif|image/MORROCO MEDICAL.webp|image/MORROCO MEDICAL.PNG|image/MORROCO MEDICAL.JPG|image/MORROCO MEDICAL.JPEG|image/Morroco Medical.png|image/Morroco Medical.jpg|image/Morroco Medical.jpeg|image/Morroco Medical.jfif|image/Morroco Medical.webp|image/Morroco Medical.PNG|image/Morroco Medical.JPG|image/Morroco Medical.JPEG" onerror="nextProjectPhoto(this)" alt="Morocco Medical Expo — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — Morocco Medical Expo</span></figure></div></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2026 · 6e édition</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">Digital Now</h3><p data-i18n="ev3p" class="text-sm text-soft">Transformation digitale</p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev3place">Maroc </span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev3themes">Digitalisation, transformation des organisations, innovation</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev3take">Comprendre les enjeux de la transformation numérique des processus métiers.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/digital.png" data-photo-options="image/digital.jpg|image/digital.jpeg|image/digital.jfif|image/digital.webp|image/digital.PNG|image/digital.JPG|image/digital.JPEG|image/digital 1.png|image/digital 1.jpg|image/digital 1.jpeg|image/digital 1.jfif|image/digital 1.webp|image/digital 1.PNG|image/digital 1.JPG|image/digital 1.JPEG|image/DIGITAL 1.png|image/DIGITAL 1.jpg|image/DIGITAL 1.jpeg|image/DIGITAL 1.jfif|image/DIGITAL 1.webp|image/DIGITAL 1.PNG|image/DIGITAL 1.JPG|image/DIGITAL 1.JPEG|image/Digital 1.png|image/Digital 1.jpg|image/Digital 1.jpeg|image/Digital 1.jfif|image/Digital 1.webp|image/Digital 1.PNG|image/Digital 1.JPG|image/Digital 1.JPEG" onerror="nextProjectPhoto(this)" alt="Digital Now — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — Digital Now</span></figure><figure class="event-photo"><img src="image/digital 2.png" data-photo-options="image/digital 2.jpg|image/digital 2.jpeg|image/digital 2.jfif|image/digital 2.webp|image/digital 2.PNG|image/digital 2.JPG|image/digital 2.JPEG|image/DIGITAL 2.png|image/DIGITAL 2.jpg|image/DIGITAL 2.jpeg|image/DIGITAL 2.jfif|image/DIGITAL 2.webp|image/DIGITAL 2.PNG|image/DIGITAL 2.JPG|image/DIGITAL 2.JPEG|image/Digital 2.png|image/Digital 2.jpg|image/Digital 2.jpeg|image/Digital 2.jfif|image/Digital 2.webp|image/Digital 2.PNG|image/Digital 2.JPG|image/Digital 2.JPEG" onerror="nextProjectPhoto(this)" alt="Digital Now — Photo 2" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 2 — Digital Now</span></figure></div></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2026 · Paris</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">Journée Nationale de l’Innovation</h3><p data-i18n="ev4p" class="text-sm text-soft">Innovation en santé</p><p class="text-sm text-accent font-semibold mt-2"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev4loc">Université internationale de Paris</span></p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev4place">Paris, France</span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev4themes">Innovation en santé numérique, usages des technologies de santé</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev4take">Explorer les liens entre innovation, besoins des patients et pratiques professionnelles.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/journne 1.png" data-photo-options="image/journne 1.jpg|image/journne 1.jpeg|image/journne 1.jfif|image/journne 1.webp|image/journne 1.PNG|image/journne 1.JPG|image/journne 1.JPEG|image/JOURNNE 1.png|image/JOURNNE 1.jpg|image/JOURNNE 1.jpeg|image/JOURNNE 1.jfif|image/JOURNNE 1.webp|image/JOURNNE 1.PNG|image/JOURNNE 1.JPG|image/JOURNNE 1.JPEG|image/Journne 1.png|image/Journne 1.jpg|image/Journne 1.jpeg|image/Journne 1.jfif|image/Journne 1.webp|image/Journne 1.PNG|image/Journne 1.JPG|image/Journne 1.JPEG" onerror="nextProjectPhoto(this)" alt="Journée Nationale de l’Innovation — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — Journée Nationale de l’Innovation</span></figure><figure class="event-photo"><img src="image/JOURNEE 2.png" data-photo-options="image/JOURNEE 2.jpg|image/JOURNEE 2.jpeg|image/JOURNEE 2.jfif|image/JOURNEE 2.webp|image/JOURNEE 2.PNG|image/JOURNEE 2.JPG|image/JOURNEE 2.JPEG|image/journee 2.png|image/journee 2.jpg|image/journee 2.jpeg|image/journee 2.jfif|image/journee 2.webp|image/journee 2.PNG|image/journee 2.JPG|image/journee 2.JPEG|image/Journee 2.png|image/Journee 2.jpg|image/Journee 2.jpeg|image/Journee 2.jfif|image/Journee 2.webp|image/Journee 2.PNG|image/Journee 2.JPG|image/Journee 2.JPEG" onerror="nextProjectPhoto(this)" alt="Journée Nationale de l’Innovation — Photo 2" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 2 — Journée Nationale de l’Innovation</span></figure></div></div>
+      <div class="glass-card p-6 rounded-2xl reveal"><div class="flex justify-between items-center mb-4"><span class="text-sm font-bold text-accent">2026</span><i class="fa-solid fa-calendar-days text-health-500 text-xl"></i></div><h3 class="text-lg font-bold mb-1">AFDIT</h3><p data-i18n="ev5p" class="text-sm text-soft">Données de santé : préparer leurs usages secondaires</p><p class="text-sm text-accent font-semibold mt-2"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev5loc">Barreau de Paris</span></p><div class="event-detail mt-4 space-y-3 text-sm"><p class="text-muted"><i class="fa-solid fa-location-dot me-2"></i><span data-i18n="ev5place">Paris, France</span></p><div><p class="font-bold text-ink" data-i18n="evThemesLabel">Thématiques</p><p class="text-soft" data-i18n="ev5themes">Usages secondaires des données de santé, gouvernance et confidentialité</p></div><div class="border-t border-line pt-3"><p class="font-bold text-accent" data-i18n="evTakeLabel">Axe de veille</p><p class="text-soft" data-i18n="ev5take">Comprendre les enjeux de réutilisation responsable des données de santé.</p></div></div><div class="event-gallery"><figure class="event-photo"><img src="image/AFDIT 1.png" data-photo-options="image/AFDIT 1.jpg|image/AFDIT 1.jpeg|image/AFDIT 1.jfif|image/AFDIT 1.webp|image/AFDIT 1.PNG|image/AFDIT 1.JPG|image/AFDIT 1.JPEG|image/afdit 1.png|image/afdit 1.jpg|image/afdit 1.jpeg|image/afdit 1.jfif|image/afdit 1.webp|image/afdit 1.PNG|image/afdit 1.JPG|image/afdit 1.JPEG|image/Afdit 1.png|image/Afdit 1.jpg|image/Afdit 1.jpeg|image/Afdit 1.jfif|image/Afdit 1.webp|image/Afdit 1.PNG|image/Afdit 1.JPG|image/Afdit 1.JPEG" onerror="nextProjectPhoto(this)" alt="AFDIT — Photo 1" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 1 — AFDIT</span></figure><figure class="event-photo"><img src="image/AFDIT 2.png" data-photo-options="image/AFDIT 2.jpg|image/AFDIT 2.jpeg|image/AFDIT 2.jfif|image/AFDIT 2.webp|image/AFDIT 2.PNG|image/AFDIT 2.JPG|image/AFDIT 2.JPEG|image/afdit 2.png|image/afdit 2.jpg|image/afdit 2.jpeg|image/afdit 2.jfif|image/afdit 2.webp|image/afdit 2.PNG|image/afdit 2.JPG|image/afdit 2.JPEG|image/Afdit 2.png|image/Afdit 2.jpg|image/Afdit 2.jpeg|image/Afdit 2.jfif|image/Afdit 2.webp|image/Afdit 2.PNG|image/Afdit 2.JPG|image/Afdit 2.JPEG" onerror="nextProjectPhoto(this)" alt="AFDIT — Photo 2" loading="lazy" onclick="showEventPhoto(this)"><span hidden class="text-xs text-muted p-3">Photo 2 — AFDIT</span></figure></div></div>
+    </div>
+  </div>
+</section>
+<!-- SPORT -->
+<section id="sports" class="py-16 bg-surface/60 border-t border-line">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <div class="space-y-6 reveal">
+      <div data-i18n="sBadge" class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-600 dark:text-amber-400 text-sm font-bold"><i class="fa-solid fa-trophy me-1"></i>Sportif de Haut Niveau & Ambition</div>
+      <h2 data-i18n="sTitle" class="text-3xl font-extrabold">Top 10 Junior FRMT & Joueur de Padel Passionné</h2>
+      <p data-i18n="sDesc" class="text-soft text-base leading-relaxed">Ancien joueur de tennis compétitif pendant 14 ans, classé <strong>Top 10 national (U14 & U16)</strong> et <strong>190e national adulte FRMT en 2022</strong> au Maroc. Aujourd’hui joueur de padel, je continue à cultiver la discipline, la persévérance et la gestion de la pression acquises grâce au sport.</p>
+      <div class="flex flex-wrap gap-4 pt-2">
+        <a href="https://www.padelrounds.com/frmt/classement/hommes/nasr-choqiri" target="_blank" rel="noopener" class="px-5 py-2.5 bg-surface hover:border-health-500 text-accent border border-line rounded-xl text-sm font-bold flex items-center gap-2 transition"><i class="fa-solid fa-link"></i><span data-i18n="sB1">Classement PadelRounds</span></a>
+        <a href="https://app.utrsports.net/profiles/2704484" target="_blank" rel="noopener" class="px-5 py-2.5 bg-surface hover:border-tech-500 text-tech-500 border border-line rounded-xl text-sm font-bold flex items-center gap-2 transition"><i class="fa-solid fa-chart-line"></i><span data-i18n="sB2">Profil UTR Sports</span></a>
+      </div>
+    </div>
+    <div class="rounded-2xl overflow-hidden border border-line shadow-xl max-w-sm mx-auto aspect-[853/1280] reveal">
+      <img data-file-options="image/PADEL.png|image/PADEL.jpg|image/PADEL.jfif|image/PADEL.webp|image/PADEL.PNG|image/PADEL.JPG|image/PADEL.JPEG|image/PADEL.JFIF|image/PADEL.WEBP" onerror="tryLocalPhoto(this)" src="image/PADEL.jpeg" alt="Nasr Choqiri jouant au padel" width="853" height="1280" loading="lazy" class="w-full h-full object-cover">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 border-t border-line">
+  <div class="max-w-4xl mx-auto px-6 text-center space-y-8 reveal">
+    <h2 data-i18n="kTitle" class="text-3xl font-black">Prêt à Collaborer & Innover</h2>
+    <p data-i18n="kP" class="text-muted text-base max-w-lg mx-auto">À la recherche de défis en Ingénierie Digital Santé, IA Médicale ou projets technologiques ambitieux.</p>
+    <div class="flex flex-wrap justify-center gap-4 pt-4">
+      <a href="mailto:choqirinasr4@gmail.com" class="px-6 py-3 bg-health-500 text-slate-950 font-bold rounded-xl text-sm hover:bg-health-400 transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> choqirinasr4@gmail.com</a>
+      <a href="tel:+212606546952" class="px-6 py-3 bg-surface text-ink border border-line font-bold rounded-xl text-sm hover:border-health-500 transition flex items-center gap-2"><i class="fa-solid fa-phone"></i> +212 606 546 952</a>
+      <a href="https://www.linkedin.com/in/nasr-choqiri-92a417278/" target="_blank" rel="noopener" class="px-6 py-3 bg-tech-600 text-white font-bold rounded-xl text-sm hover:bg-tech-500 transition flex items-center gap-2"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+    <p data-i18n="foot" class="text-sm text-muted pt-8 border-t border-line">© 2026 Nasr Choqiri. Tous droits réservés. Élève Ingénieur Génie Digital & IA en Santé.</p>
+  </div>
+</section>
+
+<script>
+/* ================= TRADUCTION : le français est lu dans le HTML, seul l'anglais est listé ================= */
+const EN = {
+  hello:"Hello, I’m", directContact:"Contact me", groupAI:"AI & data", groupDev:"Software development", groupDb:"Databases", groupHealth:"Digital health & expert systems", groupIoT:"Engineering & IoT", groupTools:"Tools & modeling",
+  p4tag:"Academic project",
+  p4t:"Clinic management",
+  p4p:"Database design for clinic operations: modeling, constraints and SQL queries.",
+  p6tag:"In progress",
+  p6t:"Brain tumor segmentation and volumetry",
+  p6p:"MRI semi-automatic segmentation project using region growing, morphological closing, volume calculation and 3D rendering. Study of threshold sensitivity.",
+  p7tag:"In progress",
+  p7t:"Expert system with web interface",
+  p7p:"Design of an expert system combining a knowledge base, inference engine, web interface and database.",
+  c4p:"Development of applications integrating artificial intelligence.",
+  c5p:"Exploration of the luxury industry and its professions.",
+  c6p:"Fundamentals of web development and HTML structure.",
+  toolWeb:"Web development",
+  toolLogic:"Logic and expert systems",
+  toolImaging:"Medical imaging",
+  eduTag:"Education",
+  eduTitle:"Academic background",
+  edu1d:"2026 — Present",
+  edu1t:"Engineering cycle — Digital Engineering & Health AI",
+  edu1p:"Software development, artificial intelligence, data analysis, information systems and medical imaging.",
+  edu2t:"Integrated preparatory classes",
+  edu2p:"Scientific and technical foundations, mathematics, computer science and engineering sciences.",
+  apexDate:"2026 — Present",
+  apexTitle:"Deputy Head of Human Resources",
+  apexDesc:"Contribution to member coordination, club organization and student engagement.",
+  evTag:"Professional development",
+  evTitle:"Conferences & events",
+  evIntro:"Participation in events related to innovation, technology and digital health.",
+  evThemesLabel:"Themes",
+  evTakeLabel:"Learning focus",
+  ev0place:"Morocco — city to confirm",
+  ev0themes:"AI, digital innovation, technology ecosystems",
+  ev0take:"Understanding how emerging technologies become practical applications.",
+  ev1place:"Morocco — city to confirm",
+  ev1themes:"Digital health, medical AI, hospital innovation",
+  ev1take:"Exploring the role of digital solutions in care quality and coordination.",
+  ev2place:"Morocco — city to confirm",
+  ev2themes:"Medical equipment, diagnostic technologies, innovation",
+  ev2take:"Connecting healthcare professionals’ needs with available technical solutions.",
+  ev3place:"Morocco — city to confirm",
+  ev3themes:"Digitalization, organizational transformation, innovation",
+  ev3take:"Understanding the challenges of digital business process transformation.",
+  ev4place:"Paris, France",
+  ev4themes:"Digital health innovation, uses of health technologies",
+  ev4take:"Exploring links between innovation, patient needs and professional practice.",
+  ev5place:"Paris, France",
+  ev5themes:"Secondary uses of health data, governance and privacy",
+  ev5take:"Understanding responsible reuse of health data.",
+  ev0p:"Technology & innovation",
+  ev1p:"Digital health",
+  ev2p:"Medical technologies",
+  ev3p:"Digital transformation",
+  ev4p:"Healthcare innovation",
+  ev4loc:"International University of Paris",
+  ev5loc:"Paris Bar Association",
+  ev5p:"Secondary uses of health data",
+  showcase:"Selected work",
+
+  avail:"Available for<br>Internships & Collaborations",
+  nAbout:"About", nPortfolio:"Portfolio", nInternship:"Internship", nExp:"Experience", nSports:"Sport & Performance", nContact:"Contact",
+  badge:"SUPTECH SANTÉ — Engineering & Innovation", h1a:"Digital Engineering &", h1b:"Health AI",
+  heroDesc:"Engineering student in Digital Engineering & Health AI at SUPTECH SANTÉ (UIB), with the IBM Applied AI Developer Professional Certificate. My background combines software development, data analysis, artificial intelligence and health information systems. I aim to contribute to healthcare digital transformation and improved quality of care.",
+  btnExplore:"Explore my Portfolio", btnCv:"Download my CV",
+  s1:"6 Certifications", s1d:"IBM, LVMH, Coursera & Tech", s2:"Internship Experience", s2d:"Celebrity Voyages (Digital IS)", s3:"6 Projects", s3d:"Data, IoT & Health AI",
+  hint:"Grab the badge and throw it",
+  aTag:"Profile & Vision", aTitle:"Digital Engineering, AI & Scientific Rigor",
+  a1t:"Health & AI", a1p:"Developing skills in hospital information systems (HIS), AI applied to medicine, data mining, medical imaging and data integrity.",
+  a2t:"Development & Digital", a2p:"Design of 3-tier architectures, Python algorithms, SQL databases and embedded IoT systems (NFC/Arduino).",
+  a3t:"Project Management", a3p:"End-to-end project leadership from design to delivery, event logistics coordination and continuous-improvement strategy.",
+  pTag:"Portfolio", pSub:"My projects, certifications and tools used throughout my studies.", tabP:"Projects", tabC:"Certifications", tabT:"Software & Tools",
+  p1t:"SUPCARD — Smart Campus NFC Card", p1p:"Complete payment system converting money into digital points for the campus (cafeteria, laundry, gym). Hardware design, SADT/FAST modeling, RFID RC522 module and Arduino microcontroller.", p1k:"Encryption",
+  p2t:"BILL — Smart Ticketing System", p2p:"Tool supporting ticketing request management at Celebrity Voyages. Data centralization, status tracking, prioritization engine and decision-support dashboard.",
+  p3tag:"Medical Analysis — SUPTECH SANTÉ", p3t:"Medical data analysis — Diabetes detection",
+  p3a:"Development of a Python program using medical data and a machine learning model.",
+  p3b:"Two approaches: rule- and threshold-based classification, and machine learning.",
+  p3c:"Automated BMI calculation and use of Excel data in an academic setting, not intended for clinical diagnosis.", p3k:"Classification",
+  c1k:"Languages", c1t:"TCF — Level C1 (Advanced)", c1p:"French Knowledge Test",
+  c2t:"FabLab Certification", c2p:"Digital fabrication & prototyping (SUPCARD project)",
+  c3t:"Technical Certification", c3p:"Digital & engineering skills",
+  tC:"C language", tCpp:"C++ & OOP", tProg:"Programming", tDb:"Databases", tXl:"Analysis & validation", tIot:"IoT / Embedded", tCad:"CAD / Drafting", tMod:"Modeling", tNet:"Networking", tNetD:"Systems & Networks",
+  k1t:'<i class="fa-solid fa-brain me-2"></i>Health Data & AI', k1p:"Data Mining & Analytics · Data Integrity & Security · Medical classification & ML · HIS",
+  k2t:'<i class="fa-solid fa-language me-2"></i>Languages', k2p:"French: TCF C1 (Advanced) · English: Intermediate · Arabic: Native",
+  k3t:'<i class="fa-solid fa-file-lines me-2"></i>Quality', k3p:"Technical documentation · SADT / FAST modeling · Project management",
+  iTag:"Professional Immersion", iTitle:"Systems Engineering Internship", iBadge:"August - September 2026 | Celebrity Voyages SARL",
+  iH:"Ticketing Department — Celebrity Voyages (Kenitra)",
+  iP:"Under the supervision of the CEO, Mr. Azzouzi Abderafie, full analysis of the Ticketing Department's information flows. Design of a global 3-tier architecture (SQL database, business-rule prioritization engine and decision-making dashboard).",
+  iBtn:"Read the Report",
+  eTag:"Commitment & Leadership", eTitle:"Experience & Commitments",
+  e1d:"November 2025", e1t:"Blood Donation Campaign", e1s:"SUPTECH SANTÉ · Student initiative",
+  e1a:"- End-to-end organization and logistics coordination.", e1b:"- Raising awareness and mobilizing students and medical staff.", e1c:"- Working with medical teams to ensure smooth collection days.",
+  e2d:"February 2024", e2t:"Casablanca Run — 13th edition", e2s:"Volunteering · Event organization",
+  e2a:"- Logistics coordination of the race (10 km adults & kids' course).", e2b:"- Participant flow management and runner safety.",
+  e3t:"Project management & business development", e3s:"Personal project",
+  e3a:"- Full project leadership from design to delivery: planning, resource coordination and milestone tracking.",
+  e3b:"- Definition and rollout of a communication strategy to increase visibility and awareness.",
+  e3c:"- Promotion of the offer through social media and other digital channels.",
+  e3d:"- Analysis of user feedback and continuous-improvement actions to optimize performance.",
+  sBadge:'<i class="fa-solid fa-trophy me-1"></i>Elite Athlete & Ambition', sTitle:"Top 10 Junior FRMT & Passionate Padel Player",
+  sDesc:"Former competitive tennis player for 14 years, ranked <strong>Top 10 nationally (U14 & U16)</strong> and <strong>#190 in the FRMT national adult ranking in 2022</strong> in Morocco. Now a padel player, I continue to develop the discipline, perseverance and ability to manage pressure gained through sport.",
+  sB1:"PadelRounds Ranking", sB2:"UTR Sports Profile",
+  kTitle:"Ready to Collaborate & Innovate", kP:"Looking for challenges in Digital Health Engineering, Medical AI or ambitious tech projects.",
+  foot:"© 2026 Nasr Choqiri. All rights reserved. Engineering Student in Digital Engineering & Health AI.",
+  title:"Nasr Choqiri | Engineering Student in Digital Engineering & Health AI"
+};
+const FR_TITLE = document.title;
+
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;       // mémorise le français d'origine
+    const en = EN[el.dataset.i18n];
+    el.innerHTML = (l === 'en' && en !== undefined) ? en : el.dataset.fr;
+  });
+  document.title = l === 'en' ? EN.title : FR_TITLE;
+  syncThemeIcon();
+  document.getElementById('lang-fr').classList.toggle('active', l === 'fr');
+  document.getElementById('lang-en').classList.toggle('active', l === 'en');
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+
+/* ================= THÈME ================= */
+function syncThemeIcon() {
+  document.getElementById('theme-toggle').setAttribute('aria-checked', String(document.documentElement.classList.contains('dark'))); document.getElementById('theme-toggle').setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Dark mode' : 'Mode sombre');
+}
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  syncThemeIcon();
+  try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+}
+
+/* ================= ONGLETS ================= */
+function openTab(name, scroll) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (scroll) document.getElementById('skills').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  syncThemeIcon();
+  document.querySelectorAll('[data-i18n]').forEach(el => el.dataset.fr = el.innerHTML);
+  try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
+
+  /* menu mobile */
+  const menu = document.getElementById('mobile-menu');
+  document.getElementById('menu-btn').addEventListener('click', () => menu.classList.toggle('hidden'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+  /* apparition progressive des sections */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else { items.forEach(el => el.classList.add('in')); }
+});
+
+/* ================= BADGE PHYSIQUE (Verlet) ================= */
+(function () {
+  const zone = document.getElementById('lanyard-zone');
+  const canvas = document.getElementById('lanyard-canvas');
+  const card = document.getElementById('id-card');
+  const ctx = canvas.getContext('2d');
+
+  const SEG = 8, SEG_LEN = 30, CARD_LEN = 160;
+  let W = 0, H = 0, dpr = 1;
+  let pts = [];
+  let dragging = false, offX = 0, offY = 0, target = null;
+
+  function resize() {
+    const r = zone.getBoundingClientRect();
+    W = r.width; H = r.height; dpr = window.devicePixelRatio || 1;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function init() {
+    resize();
+    pts = [];
+    const ax = W / 2;
+    for (let i = 0; i <= SEG + 1; i++) {
+      const y = i <= SEG ? i * SEG_LEN : SEG * SEG_LEN + CARD_LEN;
+      pts.push({ x: ax, y: y, px: ax, py: y });
+    }
+    pts[pts.length - 1].px -= 14;           // petite impulsion : le badge se balance à l'arrivée
+  }
+
+  function step() {
+    const gravity = 0.55, damp = 0.992, ax = W / 2;
+    pts[0].x = ax; pts[0].y = -6; pts[0].px = ax; pts[0].py = -6;
+    for (let i = 1; i < pts.length; i++) {
+      const p = pts[i];
+      const vx = (p.x - p.px) * damp, vy = (p.y - p.py) * damp;
+      p.px = p.x; p.py = p.y;
+      p.x += vx; p.y += vy + gravity;
+    }
+    for (let k = 0; k < 14; k++) {
+      pts[0].x = ax; pts[0].y = -6;
+      if (dragging && target) { const l = pts[pts.length - 1]; l.x = target.x; l.y = target.y; }
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const len = (i === pts.length - 2) ? CARD_LEN : SEG_LEN;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+        const diff = (d - len) / d;
+        const pinA = (i === 0);
+        const pinB = dragging && i + 1 === pts.length - 1;
+        if (pinA && !pinB) { b.x -= dx * diff; b.y -= dy * diff; }
+        else if (pinB && !pinA) { a.x += dx * diff; a.y += dy * diff; }
+        else if (!pinA && !pinB) { a.x += dx * diff * 0.5; a.y += dy * diff * 0.5; b.x -= dx * diff * 0.5; b.y -= dy * diff * 0.5; }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const path = pts.slice(0, SEG + 1);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y);
+    for (let i = 1; i < path.length; i++) ctx.lineTo(path[i].x, path[i].y);
+    ctx.strokeStyle = '#0d9488'; ctx.lineWidth = 16; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+    const h = pts[SEG], c = pts[SEG + 1];
+    const ang = Math.atan2(-(c.x - h.x), (c.y - h.y));
+    card.style.transform = 'translate(' + (h.x - 110) + 'px,' + h.y + 'px) rotate(' + ang + 'rad)';
+  }
+
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+
+  function pointer(e) { const r = zone.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+
+  card.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    card.setPointerCapture(e.pointerId);
+    const p = pointer(e), c = pts[SEG + 1];
+    offX = c.x - p.x; offY = c.y - p.y;
+    dragging = true; card.classList.add('dragging');
+    target = { x: c.x, y: c.y };
+  });
+  card.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    const p = pointer(e);
+    const l = pts[pts.length - 1];
+    l.px = l.x; l.py = l.y;                 // conserve la vitesse au lâcher
+    target = {
+      x: Math.max(30, Math.min(W - 30, p.x + offX)),
+      y: Math.max(SEG * SEG_LEN * 0.3, Math.min(H - 20, p.y + offY))
+    };
+  });
+  function release() { dragging = false; target = null; card.classList.remove('dragging'); }
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+  window.addEventListener('resize', resize);
+
+  init();
+  loop();
+})();
+</script>
+<dialog id="event-lightbox" aria-label="Photo"><button type="button" aria-label="Fermer / Close" onclick="this.closest('dialog').close()">×</button><img alt=""></dialog>
+<script>
+function showEventPhoto(img) { const d=document.getElementById('event-lightbox'); const target=d.querySelector('img'); target.src=img.currentSrc||img.src; target.alt=img.alt; if(!d.open)d.showModal(); }
+document.getElementById('event-lightbox').addEventListener('click',function(e){if(e.target===this)this.close();});
+</script>
+</body>
+</html>
